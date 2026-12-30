@@ -725,6 +725,42 @@ h1 > span:not(.hero-period) { color: var(--accent); }
  .intro-network .intro-network-port rect,.intro-network .intro-network-endpoint circle {animation:none!important}
 }
 
+/* MISSIONS D'AP — infrastructure GSB Oslo */
+.desktop-nav {gap:clamp(11px,1.5vw,24px);}
+@media(max-width:1060px){.desktop-nav {gap:10px;}.theme-switch {padding:10px;}.theme-switch>span {display:none;}}
+@media(max-width:1000px){.desktop-nav {display:none;}.menu-toggle {display:flex;}.mobile-nav:not([hidden]) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--header-bg);border-top:1px solid var(--stroke);padding:11px 38px;}.mobile-nav a {padding:12px 8px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--stroke);}}
+@media(max-width:700px){.mobile-nav:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 19px;}}
+.ap-section .section-heading {max-width:680px;}
+.ap-status {display:inline-flex;align-items:center;gap:8px;border:1px dashed rgba(var(--accent-rgb),.6);border-radius:30px;padding:7px 12px;margin-top:16px;color:var(--accent);font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.08em;}
+.stage-diagram .diagram-zone-title.is-start {text-anchor:start;}
+.stage-diagram .diagram-link-label {fill:var(--accent);font:700 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.06em;text-anchor:middle;}
+.stage-diagram .diagram-ip {fill:var(--text);font:600 11px/1 ui-monospace,Consolas,monospace;text-anchor:middle;}
+.stage-diagram .diagram-box>rect.diagram-bridge {fill:rgba(var(--accent-rgb),.10);stroke:rgba(var(--accent-rgb),.5);}
+
+/* FICHES DE VEILLE — six fiches numérotées, cliquables vers leur source */
+.watch-section .watch-layout {grid-template-columns:minmax(0,1fr);}
+.watch-section .watch-feature {min-height:0;}
+.watch-section .watch-feature h3 {margin:24px 0 12px;}
+.watch-section .watch-feature p {max-width:640px;}
+.watch-section .watch-feature-bottom {padding-top:24px;}
+.watch-sheets {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:0;}
+.watch-sheets .watch-sheet {position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:23px;background:var(--surface);border:1px solid var(--stroke);border-radius:11px;}
+.watch-sheets .watch-sheet:hover {border-color:rgba(var(--accent-rgb),.55);box-shadow:var(--shadow);}
+.watch-sheet-top {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;}
+.watch-sheet-number {color:var(--heading);font:750 31px/1 ui-monospace,Consolas,monospace;letter-spacing:-.06em;}
+.watch-sheet-date {color:var(--soft);font:600 10px/1.5 ui-monospace,Consolas,monospace;text-align:right;}
+.watch-sheets .watch-sheet h3 {font-size:16px;line-height:1.4;margin:0 0 8px;}
+.watch-sheets .watch-sheet>p {font-size:12px;}
+.watch-sheets .watch-expanded-content p {font-size:12px;}
+/* le <details> reste au-dessus du lien qui couvre la fiche */
+.watch-sheets .watch-article-details {position:relative;z-index:2;}
+.watch-sheets .watch-source {justify-content:space-between;margin-top:auto;padding-top:13px;border-top:1px solid var(--stroke);color:var(--accent);font-size:12px;}
+.watch-sheets .watch-source::after {content:"";position:absolute;inset:0;z-index:1;border-radius:11px;}
+.watch-sheets .watch-source:focus-visible {outline:none;}
+.watch-sheets .watch-source:focus-visible::after {outline:3px solid var(--accent);outline-offset:3px;}
+@media(max-width:940px){.watch-sheets {grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:700px){.watch-sheets {grid-template-columns:minmax(0,1fr);}}
+
 </style>
 </head>
 <body>
@@ -741,7 +777,7 @@ h1 > span:not(.hero-period) { color: var(--accent); }
 <nav aria-label="Navigation principale" class="desktop-nav">
 <a href="#apropos">À propos</a>
 <a href="#competences">Compétences</a>
-<a href="#projets">Projets</a><a href="#projets-perso">Projet perso</a><a href="#infrastructure">Stage</a>
+<a href="#projets">Projets</a><a href="#projets-perso">Projet perso</a><a href="#infrastructure">Stage</a><a href="#missions-ap">Missions AP</a>
 
 <a href="#certifications">Certifications</a><a href="#veille">Veille</a>
 <a href="#cv">CV</a><a href="#contact">Contact</a>
@@ -758,7 +794,7 @@ h1 > span:not(.hero-period) { color: var(--accent); }
 </div>
 </div>
 <nav aria-label="Navigation mobile" class="mobile-nav" hidden="" id="mobileNav">
-<a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#projets-perso">Projet perso</a><a href="#infrastructure">Stage</a>
+<a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#projets-perso">Projet perso</a><a href="#infrastructure">Stage</a><a href="#missions-ap">Missions AP</a>
 <a href="#certifications">Certifications</a>
 <a href="#veille">Veille</a><a href="#cv">CV</a><a href="#contact">Contact</a>
 </nav>
@@ -1099,6 +1135,49 @@ h1 > span:not(.hero-period) { color: var(--accent); }
 <div class="stage-process reveal"><span class="stage-overline">MA DÉMARCHE PERSONNELLE</span><h3>De l’idée de départ au schéma d’architecture</h3><div class="stage-process-grid"><div><b>01</b><strong>Comprendre le besoin</strong><p>Partir d’une infrastructure à concevoir et identifier les services attendus.</p></div><div><b>02</b><strong>Créer la topologie</strong><p>Organiser les zones clients et serveurs, leurs interconnexions et les machines nécessaires.</p></div><div><b>03</b><strong>Choisir les composants</strong><p>Prévoir pfSense/CARP, Active Directory, Squid, HAProxy et Apache pour leurs rôles respectifs.</p></div><div><b>04</b><strong>Faire évoluer le projet</strong><p>Adapter la conception selon les consignes et retours de mon tuteur, puis la documenter.</p></div></div></div>
 <div class="stage-points reveal"><article><span>01 / CONTINUITÉ</span><h3>pfSense et CARP</h3><p>Deux pare-feu et des adresses virtuelles envisagés pour limiter les interruptions d’accès.</p></article><article><span>02 / ACCÈS</span><h3>Squid et Active Directory</h3><p>Proxy Web pour les clients, services d’annuaire et authentification côté serveurs.</p></article><article><span>03 / SERVICES WEB</span><h3>HAProxy et Apache</h3><p>Répartition Round-Robin prévue entre deux serveurs Web Apache en arrière-plan.</p></article></div>
 </div></section>
+<!-- ================= MISSIONS D'AP : infrastructure GSB Oslo ================= -->
+<section aria-labelledby="ap-heading" class="section ap-section" id="missions-ap"><div class="container">
+<div class="section-top reveal"><span class="section-index">05 / MISSIONS D’AP</span><span class="section-rule"></span></div>
+<div class="section-intro reveal"><div><p class="section-kicker">ATELIER DE PROFESSIONNALISATION</p><h2 class="section-heading" id="ap-heading">L’infrastructure<br/><span>de GSB Oslo.</span></h2></div>
+<p class="section-summary">Le réseau sur lequel je travaille pendant les ateliers de professionnalisation des semestres 3 et 4, dans le contexte GSB.</p></div>
+<div class="stage-overview reveal"><div><span class="stage-overline">SEMESTRES 3 ET 4 / GSB OSLO</span><h3>Un LAN segmenté et une DMZ virtualisée</h3><p>Un pfSense physique sépare le réseau du BTS SIO, le LAN du site et la DMZ. Côté LAN, un switch HP répartit les usages dans quatre VLAN. Côté DMZ, un serveur Proxmox héberge les répartiteurs de charge, un second pfSense et les serveurs Web.</p><!-- Projet terminé ? Remplacer le texte ci-dessous ou supprimer cette ligne. --><span class="ap-status"><span class="status-dot"></span>PROJET EN COURS</span></div>
+<div class="stage-metrics"><span><b>04</b> VLAN</span><span><b>02</b> pare-feu pfSense</span><span><b>02</b> HAProxy</span><span><b>02</b> serveurs HTTP</span></div></div>
+<div class="stage-diagram reveal">
+<svg aria-labelledby="ap-svg-title ap-svg-desc" role="img" viewBox="0 0 1120 706" xmlns="http://www.w3.org/2000/svg">
+<title id="ap-svg-title">Schéma réseau de GSB Oslo</title><desc id="ap-svg-desc">Un routeur pfSense physique relie le réseau du BTS SIO, un LAN découpé en quatre VLAN par un switch HP et une DMZ. Dans la DMZ, un serveur Proxmox héberge deux HAProxy avec une adresse virtuelle Keepalived, un pfSense virtualisé et deux serveurs HTTP.</desc>
+<rect class="diagram-zone" x="34" y="130" width="505" height="554" rx="16"></rect>
+<rect class="diagram-zone" x="581" y="130" width="505" height="554" rx="16"></rect>
+<g class="diagram-box"><rect class="diagram-group" x="601" y="236" width="465" height="430" rx="14"></rect></g>
+<g fill="none" stroke="var(--accent)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+<path d="M264 62 H445"></path><path d="M675 62 H836 V160"></path><path d="M520 97 V115 H400 V240"></path><path d="M306 322 V376 H103 V430"></path><path d="M306 322 V376 H225 V430"></path><path d="M306 322 V376 H347 V430"></path><path d="M306 322 V376 H469 V430"></path><path d="M836 215 V262"></path><path d="M836 288 V298 H720 V308"></path><path d="M836 288 V298 H952 V308"></path><path d="M720 372 V382 H836 V392"></path><path d="M952 372 V382 H836 V392"></path><path d="M836 418 V436"></path><path d="M836 462 V482"></path><path d="M836 536 V556"></path><path d="M836 582 V592 H720 V602"></path><path d="M836 582 V592 H952 V602"></path>
+</g>
+<g class="stage-traffic-lines"><path d="M445 62 H264"></path><path d="M675 62 H836 V160"></path><path d="M520 97 V115 H400 V240"></path><path d="M306 322 V376 H103 V430"></path><path d="M306 322 V376 H347 V430"></path><path d="M306 322 V376 H469 V430"></path><path d="M836 215 V262 V298 H720 V308"></path><path d="M836 215 V262 V298 H952 V308"></path><path d="M836 582 V592 H720 V602"></path><path d="M836 582 V592 H952 V602"></path></g>
+<g class="stage-traffic-packets"><circle r="3.6"><animateMotion path="M445 62 H264" dur="3.4s" begin="-0.0s" repeatCount="indefinite"/></circle><circle r="3.6"><animateMotion path="M675 62 H836 V160" dur="4.4s" begin="-0.7s" repeatCount="indefinite"/></circle><circle r="3.6"><animateMotion path="M520 97 V115 H400 V240" dur="4.6s" begin="-1.4s" repeatCount="indefinite"/></circle><circle r="3.6"><animateMotion path="M306 322 V376 H103 V430" dur="4.8s" begin="-2.1s" repeatCount="indefinite"/></circle><circle r="3.6"><animateMotion path="M306 322 V376 H347 V430" dur="4.3s" begin="-2.8s" repeatCount="indefinite"/></circle><circle r="3.6"><animateMotion path="M306 322 V376 H469 V430" dur="5.1s" begin="-3.5s" repeatCount="indefinite"/></circle><circle r="3.6"><animateMotion path="M836 215 V262 V298 H720 V308" dur="4.2s" begin="-4.2s" repeatCount="indefinite"/></circle><circle r="3.6"><animateMotion path="M836 215 V262 V298 H952 V308" dur="4.7s" begin="-4.9s" repeatCount="indefinite"/></circle><circle r="3.6"><animateMotion path="M836 582 V592 H720 V602" dur="3.2s" begin="-5.6s" repeatCount="indefinite"/></circle><circle r="3.6"><animateMotion path="M836 582 V592 H952 V602" dur="3.6s" begin="-6.3s" repeatCount="indefinite"/></circle></g>
+<text class="diagram-link-label" x="354" y="50">WAN</text><text class="diagram-link-label" x="762" y="50">DMZ</text><text class="diagram-link-label" x="424" y="205">LAN</text>
+<text class="diagram-zone-title is-start" x="54" y="157">LAN PHYSIQUE</text><text class="diagram-zone-title is-start" x="54" y="175">192.168.60.0/24</text>
+<text class="diagram-zone-title is-start" x="601" y="157">DMZ</text><text class="diagram-zone-title is-start" x="601" y="175">10.60.60.0/24</text>
+<text class="diagram-zone-title is-start" x="616" y="258">PROXMOX</text>
+<g class="diagram-box"><rect x="34" y="27" width="230" height="70" rx="13"></rect><text class="diagram-title" x="149" y="48">INTERNET</text><text class="diagram-small" x="149" y="66">Réseau du BTS SIO</text><text class="diagram-ip" x="149" y="84">172.17.0.0/16</text></g>
+<g class="diagram-box"><rect x="445" y="27" width="230" height="70" rx="13"></rect><text class="diagram-title" x="560" y="48">pfSense physique · Oslo</text><text class="diagram-small" x="560" y="66">Routeur et pare-feu</text><text class="diagram-ip" x="560" y="84">LAN 192.168.60.254</text></g>
+<g class="diagram-box"><rect x="166" y="240" width="280" height="82" rx="10"></rect><text class="diagram-title" x="306" y="267">SWITCH HP</text><text class="diagram-ip" x="306" y="285">192.168.60.250</text><text class="diagram-small" x="306" y="303">Port 10 : trunk 802.1Q, VLAN 60 à 63</text></g>
+<g class="diagram-box"><rect x="46" y="430" width="115" height="170" rx="10"></rect><text class="diagram-title" x="103.5" y="483">VLAN 61</text><text class="diagram-small" x="103.5" y="501">CLIENTS</text><text class="diagram-small" x="103.5" y="519">Port 2</text><text class="diagram-ip" x="103.5" y="537">192.168.61.1</text><text class="diagram-small" x="103.5" y="555">Postes clients</text></g>
+<g class="diagram-box"><rect x="168" y="430" width="115" height="170" rx="10"></rect><text class="diagram-title" x="225.5" y="483">VLAN 60</text><text class="diagram-small" x="225.5" y="501">SERVEURS</text><text class="diagram-small" x="225.5" y="519">Port 3</text><text class="diagram-ip" x="225.5" y="537">192.168.64.1</text><text class="diagram-small" x="225.5" y="555">Windows Server</text></g>
+<g class="diagram-box"><rect x="290" y="430" width="115" height="170" rx="10"></rect><text class="diagram-title" x="347.5" y="483">VLAN 62</text><text class="diagram-small" x="347.5" y="501">WI-FI</text><text class="diagram-small" x="347.5" y="519">Port 4</text><text class="diagram-ip" x="347.5" y="537">192.168.62.1</text><text class="diagram-small" x="347.5" y="555">Point d’accès</text></g>
+<g class="diagram-box"><rect x="412" y="430" width="115" height="170" rx="10"></rect><text class="diagram-title" x="469.5" y="483">VLAN 63</text><text class="diagram-small" x="469.5" y="501">TOIP</text><text class="diagram-small" x="469.5" y="519">Port 5</text><text class="diagram-ip" x="469.5" y="537">192.168.63.1</text><text class="diagram-small" x="469.5" y="555">Téléphonie IP</text></g>
+<g class="diagram-box"><rect x="721" y="160" width="230" height="55" rx="10"></rect><text class="diagram-title" x="836" y="182.5">SERVEUR Z210 · dmzoslo</text><text class="diagram-small" x="836" y="200.5">Hôte de virtualisation</text></g>
+<g class="diagram-box"><rect class="diagram-bridge" x="716" y="262" width="240" height="26" rx="7"></rect><text class="diagram-ip" x="836" y="279">vmbr0 · 20.20.20.0/24</text></g>
+<g class="diagram-box"><rect x="622" y="308" width="196" height="64" rx="10"></rect><text class="diagram-title" x="720" y="326">HAProxy · HAP1</text><text class="diagram-ip" x="720" y="344">20.20.20.101</text><text class="diagram-ip" x="720" y="362">10.60.60.240</text></g>
+<g class="diagram-box"><rect x="854" y="308" width="196" height="64" rx="10"></rect><text class="diagram-title" x="952" y="326">HAProxy · HAP2</text><text class="diagram-ip" x="952" y="344">20.20.20.102</text><text class="diagram-ip" x="952" y="362">10.60.60.241</text></g>
+<g class="diagram-box"><rect class="diagram-bridge" x="696" y="392" width="280" height="26" rx="7"></rect><text class="diagram-ip" x="836" y="409">IP virtuelle Keepalived · 20.20.20.100</text></g>
+<g class="diagram-box"><rect class="diagram-bridge" x="696" y="436" width="280" height="26" rx="7"></rect><text class="diagram-ip" x="836" y="453">vmbr1 · 20.20.20.0/24 ↔ 30.30.30.0/24</text></g>
+<g class="diagram-box"><rect x="696" y="480" width="280" height="58" rx="10"></rect><text class="diagram-title" x="836" y="495">pfSense virtualisé</text><text class="diagram-ip" x="836" y="513">WAN 20.20.20.254</text><text class="diagram-ip" x="836" y="531">LAN 30.30.30.254</text></g>
+<g class="diagram-box"><rect class="diagram-bridge" x="716" y="556" width="240" height="26" rx="7"></rect><text class="diagram-ip" x="836" y="573">vmbr2 · 30.30.30.0/24</text></g>
+<g class="diagram-box"><rect x="622" y="602" width="196" height="48" rx="10"></rect><text class="diagram-title" x="720" y="621">SERVEUR HTTP1</text><text class="diagram-ip" x="720" y="639">30.30.30.241</text></g>
+<g class="diagram-box"><rect x="854" y="602" width="196" height="48" rx="10"></rect><text class="diagram-title" x="952" y="621">SERVEUR HTTP2</text><text class="diagram-ip" x="952" y="639">30.30.30.242</text></g>
+</svg>
+</div><p class="stage-caption reveal">Schéma de l’infrastructure visée. Les adresses sont celles du laboratoire de formation et peuvent encore évoluer.</p>
+<div class="stage-points reveal"><article><span>01 / LAN</span><h3>VLAN et trunk 802.1Q</h3><p>Serveurs, clients, Wi-Fi et téléphonie sont séparés. Le port 10 du switch transporte les quatre VLAN jusqu’au pfSense.</p></article><article><span>02 / DISPONIBILITÉ</span><h3>HAProxy et Keepalived</h3><p>Deux répartiteurs partagent une adresse IP virtuelle : si l’un tombe, l’autre peut prendre le relais.</p></article><article><span>03 / DMZ</span><h3>pfSense virtualisé</h3><p>Un second pare-feu, sous Proxmox, isole les deux serveurs HTTP dans leur propre réseau.</p></article></div>
+</div></section>
 <section aria-labelledby="cert-heading" class="section certifications-section section-alt" id="certifications">
 <div class="container">
 <div class="section-top reveal"><span class="section-index">06 / CERTIFICATIONS</span><span class="section-rule"></span></div>
@@ -1108,69 +1187,84 @@ h1 > span:not(.hero-period) { color: var(--accent); }
 </section>
 <section aria-labelledby="watch-heading" class="section watch-section" id="veille">
 <div class="container">
-<div class="section-top reveal"><span class="section-index">08 / CURIOSITÉ</span><span class="section-rule"></span></div>
-<div class="section-intro reveal"><div><p class="section-kicker">VEILLE TECHNOLOGIQUE</p><h2 class="section-heading" id="watch-heading">Observer les risques.<br/><span>Anticiper les évolutions.</span></h2></div><p class="section-summary">Une veille ciblée sur les vulnérabilités Windows Server et Linux, à partir de bulletins de sécurité reconnus.</p></div>
+<div class="section-top reveal"><span class="section-index">07 / CURIOSITÉ</span><span class="section-rule"></span></div>
+<div class="section-intro reveal"><div><p class="section-kicker">VEILLE TECHNOLOGIQUE</p><h2 class="section-heading" id="watch-heading">Observer les risques.<br/><span>Anticiper les évolutions.</span></h2></div><p class="section-summary">Six fiches, numérotées dans l’ordre de ma veille. Cliquez sur une fiche pour ouvrir le site où j’ai trouvé l’information.</p></div>
 <div class="watch-layout">
-<div class="watch-feature reveal"><div class="feature-label"><span aria-hidden="true" class="signal-bars"><i></i><i></i><i></i><i></i></span> SUJET DE VEILLE</div><h3>Suivi des vulnérabilités<br/>Windows Server &amp; Linux</h3><p>Je suis les vulnérabilités touchant Windows Server et Linux : systèmes affectés, impact, correctifs et mesures de réduction du risque.</p><div class="watch-feature-bottom"><span>Repérer les risques qui concernent les infrastructures administrées.</span><span>CYBER / OS</span></div></div>
-<div class="watch-articles" aria-label="Mes articles de veille technologique">
-  <article class="watch-article reveal" id="veille-redhat-2026">
-    <div class="article-side"><span>ARTICLE 01</span><span>19 SEPT. 2026</span></div>
-    <div>
-      <p class="watch-article-tag">LINUX · RED HAT</p>
-      <h3>Vulnérabilités du noyau Linux – Red Hat</h3>
-      <p>Le bulletin <strong>RHSB-2026-011</strong>, publié le 19 septembre et mis à jour le 21 septembre 2026, présente quatre failles touchant notamment des composants réseau du noyau Linux et plusieurs versions de RHEL (7 à 10).</p>
-      <details class="watch-article-details">
-        <summary>Lire mon analyse <span aria-hidden="true">+</span></summary>
-        <div class="watch-expanded-content">
-          <p><strong>CVE suivies :</strong> CVE-2026-80844, CVE-2026-81000, CVE-2026-68121 et CVE-2026-74469.</p>
+<div class="watch-feature reveal"><div class="feature-label"><span aria-hidden="true" class="signal-bars"><i></i><i></i><i></i><i></i></span> SUJET DE VEILLE</div><h3>Suivi des vulnérabilités<br/>Windows Server &amp; Linux</h3><p>Je suis les vulnérabilités touchant Windows Server, Linux et les services qu’ils hébergent : systèmes affectés, impact, correctifs et mesures de réduction du risque.</p><div class="watch-feature-bottom"><span>Repérer les risques qui concernent les infrastructures administrées.</span><span>CYBER / OS</span></div></div>
+<div class="watch-articles watch-sheets" aria-label="Mes six fiches de veille technologique">
+  <article class="watch-article watch-sheet reveal" id="veille-redhat-2026">
+    <div class="watch-sheet-top"><span class="watch-sheet-number">1</span><span class="watch-sheet-date">Source publiée<br/>le 19 sept. 2026</span></div>
+    <p class="watch-article-tag">LINUX · RED HAT</p>
+    <h3>Vulnérabilités du noyau Linux – Red Hat</h3>
+    <p>Le bulletin <strong>RHSB-2026-011</strong>, publié le 19 septembre et mis à jour le 21 septembre 2026, présente quatre failles touchant notamment des composants réseau du noyau Linux et plusieurs versions de RHEL (7 à 10).</p>
+    <details class="watch-article-details"><summary>Lire mon analyse <span aria-hidden="true">+</span></summary>
+      <div class="watch-expanded-content"><p><strong>CVE suivies :</strong> CVE-2026-80844, CVE-2026-81000, CVE-2026-68121 et CVE-2026-74469.</p>
           <p><strong>Risques :</strong> élévation de privilèges jusqu'aux droits root pour un utilisateur local ; la faille DiagSpill peut aussi entraîner une corruption de mémoire et un déni de service.</p>
           <p><strong>Mesures :</strong> identifier les systèmes concernés et appliquer les mises à jour de sécurité Red Hat. Des mesures temporaires sont possibles, mais peuvent perturber certains services.</p>
           <p class="watch-conclusion"><strong>Ce que je retiens :</strong> une veille régulière sur les CVE permet de mieux protéger les serveurs Linux.</p>
-          <p class="watch-credits">Travail réalisé avec Théo Huguenin et Noa Bauvais.</p>
-        </div>
-      </details>
-      <a href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-011" target="_blank" rel="noopener noreferrer">Bulletin officiel Red Hat <span aria-hidden="true">↗</span></a>
-    </div>
+          <p class="watch-credits">Travail réalisé avec Théo Huguenin et Noa Bauvais.</p></div>
+    </details>
+    <a class="watch-source" href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-011" target="_blank" rel="noopener noreferrer">Bulletin Red Hat <span aria-hidden="true">↗</span></a>
   </article>
-  <article class="watch-article reveal" id="veille-windows-server-2026">
-    <div class="article-side"><span>ARTICLE 02</span><span>09 SEPT. 2026</span></div>
-    <div>
-      <p class="watch-article-tag">WINDOWS SERVER · CERT-FR</p>
-      <h3>Multiples vulnérabilités dans Microsoft Windows Server</h3>
-      <p>L'avis <strong>CERTFR-2026-AVI-1147</strong> signale des risques d'exécution de code à distance, d'élévation de privilèges et de déni de service, notamment sur Windows Server 2019, 2022 et 2025.</p>
-      <details class="watch-article-details">
-        <summary>Lire mon analyse <span aria-hidden="true">+</span></summary>
-        <div class="watch-expanded-content">
-          <p><strong>CVE citées :</strong> CVE-2026-83501, CVE-2026-83983 et CVE-2026-83989.</p>
+  <article class="watch-article watch-sheet reveal" id="veille-windows-server-2026">
+    <div class="watch-sheet-top"><span class="watch-sheet-number">2</span><span class="watch-sheet-date">Source publiée<br/>le 9 sept. 2026</span></div>
+    <p class="watch-article-tag">WINDOWS SERVER · CERT-FR</p>
+    <h3>Multiples vulnérabilités dans Microsoft Windows Server</h3>
+    <p>L'avis <strong>CERTFR-2026-AVI-1147</strong> signale des risques d'exécution de code à distance, d'élévation de privilèges et de déni de service, notamment sur Windows Server 2019, 2022 et 2025.</p>
+    <details class="watch-article-details"><summary>Lire mon analyse <span aria-hidden="true">+</span></summary>
+      <div class="watch-expanded-content"><p><strong>CVE citées :</strong> CVE-2026-83501, CVE-2026-83983 et CVE-2026-83989.</p>
           <p><strong>Failles exploitées :</strong> selon l'avis résumé dans mon document, Microsoft indique que les CVE-2026-81963 et CVE-2026-85880 font l'objet d'exploitations actives.</p>
           <p><strong>Risques :</strong> une attaque peut permettre l'exécution de code ou l'obtention de privilèges supplémentaires sur un serveur vulnérable.</p>
           <p><strong>Mesures :</strong> contrôler les versions des serveurs, consulter les avis Microsoft et installer les correctifs adaptés sans tarder.</p>
-          <p class="watch-conclusion"><strong>Ce que je retiens :</strong> la surveillance des CVE facilite la priorisation des mises à jour sur une infrastructure Windows Server.</p>
-        </div>
-      </details>
-      <a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1147/" target="_blank" rel="noopener noreferrer">Avis officiel CERT-FR <span aria-hidden="true">↗</span></a>
-    </div>
+          <p class="watch-conclusion"><strong>Ce que je retiens :</strong> la surveillance des CVE facilite la priorisation des mises à jour sur une infrastructure Windows Server.</p></div>
+    </details>
+    <a class="watch-source" href="https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1147/" target="_blank" rel="noopener noreferrer">Avis du CERT-FR <span aria-hidden="true">↗</span></a>
   </article>
-  <article class="watch-article reveal" id="veille-windows-2026">
-    <div class="article-side"><span>ARTICLE 03</span><span>09 SEPT. 2026</span></div>
-    <div>
-      <p class="watch-article-tag">WINDOWS · ANALYSE GÉNÉRALE</p>
-      <h3>Multiples vulnérabilités dans Microsoft Windows</h3>
-      <p>Une analyse plus générale du <strong>même avis CERTFR-2026-AVI-1147</strong>, concernant aussi bien des postes Windows 10/11 que plusieurs générations de Windows Server, selon les failles.</p>
-      <details class="watch-article-details">
-        <summary>Lire mon analyse <span aria-hidden="true">+</span></summary>
-        <div class="watch-expanded-content">
-          <p><strong>Risques :</strong> exécution de code malveillant, élévation de privilèges, vol ou modification de données, ainsi que déni de service.</p>
+  <article class="watch-article watch-sheet reveal" id="veille-windows-2026">
+    <div class="watch-sheet-top"><span class="watch-sheet-number">3</span><span class="watch-sheet-date">Source publiée<br/>le 9 sept. 2026</span></div>
+    <p class="watch-article-tag">WINDOWS · CERT-FR</p>
+    <h3>Multiples vulnérabilités dans Microsoft Windows</h3>
+    <p>Une analyse plus générale du <strong>même avis CERTFR-2026-AVI-1147</strong>, concernant aussi bien des postes Windows 10/11 que plusieurs générations de Windows Server, selon les failles.</p>
+    <details class="watch-article-details"><summary>Lire mon analyse <span aria-hidden="true">+</span></summary>
+      <div class="watch-expanded-content"><p><strong>Risques :</strong> exécution de code malveillant, élévation de privilèges, vol ou modification de données, ainsi que déni de service.</p>
           <p><strong>Systèmes mentionnés :</strong> Windows 10, Windows 11 et Windows Server 2012, 2016, 2019, 2022 et 2025, selon les vulnérabilités.</p>
           <p><strong>Solutions :</strong> appliquer les correctifs Microsoft, vérifier les versions utilisées et surveiller les journaux système afin de détecter une activité suspecte.</p>
-          <p class="watch-conclusion"><strong>Ce que je retiens :</strong> une politique de mises à jour régulières protège les postes, les serveurs et les données de l'entreprise.</p>
-        </div>
-      </details>
-      <a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1147/" target="_blank" rel="noopener noreferrer">Avis officiel CERT-FR <span aria-hidden="true">↗</span></a>
-    </div>
+          <p class="watch-conclusion"><strong>Ce que je retiens :</strong> une politique de mises à jour régulières protège les postes, les serveurs et les données de l'entreprise.</p></div>
+    </details>
+    <a class="watch-source" href="https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1147/" target="_blank" rel="noopener noreferrer">Avis du CERT-FR <span aria-hidden="true">↗</span></a>
   </article>
-  <p class="watch-same-source">Les articles 02 et 03 s'appuient sur le même bulletin du CERT-FR et proposent deux angles de lecture complémentaires.</p>
+  <article class="watch-article watch-sheet reveal" id="veille-debian-2026">
+    <div class="watch-sheet-top"><span class="watch-sheet-number">4</span><span class="watch-sheet-date">Source publiée<br/>le 23 oct. 2026</span></div>
+    <p class="watch-article-tag">LINUX · DEBIAN</p>
+    <h3>Multiples vulnérabilités dans le noyau Linux de Debian</h3>
+    <p>L'avis <strong>CERTFR-2026-AVI-1374</strong> concerne Debian 13 (Trixie), pour les versions du noyau antérieures à 6.12.113-1.</p>
+    <details class="watch-article-details"><summary>Lire mon analyse <span aria-hidden="true">+</span></summary>
+      <div class="watch-expanded-content"><p><strong>CVE citées :</strong> CVE-2026-52988, CVE-2026-72315 et CVE-2026-72463.</p><p><strong>Risques :</strong> élévation de privilèges, accès non autorisé à des informations confidentielles et déni de service.</p><p><strong>Mesures :</strong> installer les mises à jour de sécurité fournies par Debian et maintenir les serveurs à jour.</p></div>
+    </details>
+    <a class="watch-source" href="https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1374/" target="_blank" rel="noopener noreferrer">Avis du CERT-FR <span aria-hidden="true">↗</span></a>
+  </article>
+  <article class="watch-article watch-sheet reveal" id="veille-nginx-2026">
+    <div class="watch-sheet-top"><span class="watch-sheet-number">5</span><span class="watch-sheet-date">Source publiée<br/>le 18 nov. 2026</span></div>
+    <p class="watch-article-tag">SERVEUR WEB · CERT-EU</p>
+    <h3>Cinq vulnérabilités critiques découvertes dans NGINX</h3>
+    <p>L'alerte <strong>2026-022</strong> du CERT-EU décrit cinq failles pouvant permettre à un attaquant distant, sans authentification, d'exécuter du code avec les privilèges du processus NGINX.</p>
+    <details class="watch-article-details"><summary>Lire mon analyse <span aria-hidden="true">+</span></summary>
+      <div class="watch-expanded-content"><p><strong>Faille principale :</strong> CVE-2026-123007, notée 8,1 sur 10 (CVSS) : un dépassement de capacité dans le contrôle de flux HTTP/2 peut provoquer une écriture hors de la mémoire allouée.</p><p><strong>Exploitation :</strong> aucune exploitation réelle signalée au moment de la publication.</p><p><strong>Risques :</strong> compromission du serveur web, indisponibilité des services hébergés et accès non autorisé à certaines ressources.</p><p><strong>Mesures :</strong> mettre à jour NGINX en priorité sur les serveurs exposés à Internet, sinon désactiver temporairement HTTP/2 pour réduire une partie des risques, et surveiller les journaux d'erreurs.</p><p class="watch-conclusion"><strong>Ce que je retiens :</strong> la sécurité ne concerne pas uniquement les systèmes d'exploitation, mais aussi les logiciels et services installés sur les serveurs.</p></div>
+    </details>
+    <a class="watch-source" href="https://www.cert.europa.eu/publications/security-advisories/2026-022/" target="_blank" rel="noopener noreferrer">Alerte du CERT-EU <span aria-hidden="true">↗</span></a>
+  </article>
+  <article class="watch-article watch-sheet reveal" id="veille-nfs-2026">
+    <div class="watch-sheet-top"><span class="watch-sheet-number">6</span><span class="watch-sheet-date">Source publiée<br/>le 27 nov. 2026</span></div>
+    <p class="watch-article-tag">LINUX · CSO ONLINE</p>
+    <h3>NFS2ROOT : une faille critique de Linux donne les droits administrateur à distance</h3>
+    <p>La faille <strong>CVE-2026-99362</strong> touche le service de partage de fichiers NFS du noyau Linux. Elle peut donner les droits root à un attaquant, sans authentification préalable.</p>
+    <details class="watch-article-details"><summary>Lire mon analyse <span aria-hidden="true">+</span></summary>
+      <div class="watch-expanded-content"><p><strong>Risque :</strong> prise de contrôle complète d'un serveur Linux vulnérable à travers un simple service de partage de fichiers.</p><p><strong>Mesures :</strong> installer les mises à jour de sécurité, limiter l'accès au service NFS et vérifier la configuration des serveurs.</p><p class="watch-conclusion"><strong>Ce que je retiens :</strong> il faut mettre à jour régulièrement et surveiller les services accessibles sur le réseau.</p></div>
+    </details>
+    <a class="watch-source" href="https://www.csoonline.com/article/4254114/flaw-in-linux-nfs-file-sharing-exposes-servers-to-remote-takeover.html" target="_blank" rel="noopener noreferrer">Article de CSO Online <span aria-hidden="true">↗</span></a>
+  </article>
 </div>
+  <p class="watch-same-source">Les fiches 2 et 3 s'appuient sur le même bulletin du CERT-FR et proposent deux angles de lecture complémentaires.</p>
 </div>
 <div class="watch-method reveal"><span class="method-heading">MA MÉTHODE DE VEILLE</span><span class="method-step">Consulter les bulletins officiels</span><span class="method-step">Identifier les versions affectées</span><span class="method-step">Comparer les correctifs et les risques</span></div>
 </div>
@@ -1245,7 +1339,7 @@ h1 > span:not(.hero-period) { color: var(--accent); }
   document.addEventListener('click', event => {
     if (!event.target.closest('.site-header') && !mobileNav.hidden) closeMenu();
   });
-  window.addEventListener('resize', () => { if (window.innerWidth > 940) closeMenu(); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 1000) closeMenu(); });
 
   // FILTRES DES PROJETS : la catégorie se modifie dans data-category (index.html).
   const filters = [...document.querySelectorAll('.filter-button')];
